@@ -1,0 +1,142 @@
+:root {
+  /* Premium Color Palette (HSL) */
+  --primary-hue: 250;
+  --primary-sat: 60%;
+  --primary-light: 55%;
+  --primary: hsl(var(--primary-hue), var(--primary-sat), var(--primary-light));
+  --primary-glow: hsl(var(--primary-hue), var(--primary-sat), 75%);
+
+  --secondary-hue: 180;
+  --secondary-sat: 70%;
+  --secondary-light: 45%;
+  --secondary: hsl(var(--secondary-hue), var(--secondary-sat), var(--secondary-light));
+
+  --accent-hue: 330;
+  --accent: hsl(var(--accent-hue), 80%, 60%);
+
+  /* Backgrounds & Surfaces */
+  --bg-hue: 240;
+  --bg-dark: hsl(var(--bg-hue), 20%, 8%);
+  --bg-card: hsl(var(--bg-hue), 15%, 12%);
+  --bg-card-hover: hsl(var(--bg-hue), 15%, 16%);
+  --bg-input: hsl(var(--bg-hue), 15%, 18%);
+
+  /* Text */
+  --text-main: hsl(var(--bg-hue), 10%, 95%);
+  --text-muted: hsl(var(--bg-hue), 10%, 70%);
+  --text-inverse: hsl(var(--bg-hue), 10%, 10%);
+
+  /* Borders & Glass */
+  --border-color: hsla(var(--bg-hue), 10%, 100%, 0.1);
+  --glass-bg: hsla(var(--bg-hue), 20%, 10%, 0.6);
+  --glass-border: hsla(var(--bg-hue), 10%, 100%, 0.08);
+
+  /* Spacing & Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px hsla(var(--primary-hue), var(--primary-sat), 60%, 0.15);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    hsla(var(--bg-hue), 15%, 15%, 0.6) 0%,
+    hsla(var(--bg-hue), 15%, 10%, 0.8) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Typography Utilities */
+.h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(to right, var(--text-main), var(--text-muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Button Reset & Styles */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary),hsl(var(--primary-hue), var(--primary-sat), 45%));
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px hsla(var(--primary-hue), var(--primary-sat), 50%, 0.3);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px hsla(var(--primary-hue), var(--primary-sat), 50%, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
